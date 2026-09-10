@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <title>Leaflet Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #map { height: 100vh; width: 100%; margin: 0; }
+    body { margin: 0; }
+    .marker-red {  filter: hue-rotate(140deg);}
+    .marker-green {  filter: hue-rotate(270deg);}
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+const points = [
+  [60.1593, 24.9213, "Hotel Clarion 19 - 22", 'right', 'red'],
+  [66.535741, 25.843993, "Arctic Circle Home 22 - 26", 'left', 'red'],
+  [66.543414, 25.844214, "Santa Claus Vilalge", 'right'],
+  [66.53931822168728, 25.79691579980342, "Santa park", "right"],
+  [65.943536, 26.466548, "Ranua Zoo", 'right'],
+  [66.150589, 27.525714, "Frozen Waterfalls", 'right'],
+  [66.500620, 25.799089, "Ounasvaara", 'right'],
+  [66.5075041088579, 25.725889616530793, "Arktikum", 'right'],
+  [67.01978998808298, 27.251918643312813, "Pyhä-Luosto Nationalpark", 'right'],
+  [66.59607325494551, 25.668045128628787, 'Kotaieva Resort', 'right'],
+  [66.638192, 25.343613, "Arctic Snow Hotel 26 - 27", 'top', 'red'],
+  [66.6022, 25.6888, "Nova Galaxy Village 27 - 29", 'right', 'red'],
+  [67.80557826067407, 24.806581468590352, "Sokos Hotel 29 - 3", 'right', 'red'],
+  [67.7997308519648, 24.811793277609972, "Hotel Panorama Silvester Dinner", 'right', 'green'],
+  [67.84360415229514, 24.71157498171379, 'Icekarting', 'right'],
+  [67.86438999268012, 24.860548040897065, 'Elves Village', 'right'],
+  [67.80390672789511, 24.802059722156397, 'Day Spa Studio Feel it', 'left'],
+  [67.81079976035969, 24.806388151604626,'Tokka Safaris', 'right'],
+];
+
+    const map = L.map('map');
+
+const MAPTILER_KEY = '18cOxjQJz4aOiKWq7eL6';
+
+L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`, {
+  maxZoom: 19,
+  attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
+}).addTo(map);
+    
+    const bounds = [];
+const normalIcon = L.icon({
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  tooltipAnchor: [16, -28],
+  className: 'marker-blue'
+});
+
+const redIcon = L.icon({
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  tooltipAnchor: [16, -28],
+  className: 'marker-red'
+});
+const greenIcon = L.icon({
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  tooltipAnchor: [16, -28],
+  className: 'marker-green'
+});
+points.forEach(([lat, lng, label, dir = 'right', marker]) => {
+  bounds.push([lat, lng]);
+
+  const offset = dir === 'left' ? [-10, 0] : [10, 0];
+
+  icon= normalIcon;
+  if (marker !== null) {
+    if (marker === 'red') {
+      icon = redIcon
+    }
+    if (marker === 'green') {
+      icon = greenIcon
+    }
+  }
+
+  L.marker([lat, lng], {icon:icon})
+    .addTo(map)
+    .bindTooltip(label, {
+      permanent: true,
+      direction: dir,   // 'left', 'right', 'top', or 'bottom'
+      offset: offset
+    });
+});
+
+    map.fitBounds(bounds, { padding: [50, 50] });
+  </script>
+</body>
+</html>
