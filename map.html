@@ -1,106 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="referrer" content="no-referrer-when-downgrade" />
   <title>Leaflet Map</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    #map { height: 100vh; width: 100%; margin: 0; }
-    body { margin: 0; }
-    .marker-red {  filter: hue-rotate(140deg);}
-    .marker-green {  filter: hue-rotate(270deg);}
+    #map {
+      height: 100vh;
+      width: 100%;
+      margin: 0;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .marker-red {
+      filter: hue-rotate(140deg);
+    }
+
+    .marker-green {
+      filter: hue-rotate(270deg);
+    }
+    .plane-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; }
+    .leaflet-div-icon { background: transparent; border: 0; }
   </style>
 </head>
+
 <body>
   <div id="map"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-const points = [
-  [60.1593, 24.9213, "Hotel Clarion 19 - 22", 'right', 'red'],
-  [66.535741, 25.843993, "Arctic Circle Home 22 - 26", 'left', 'red'],
-  [66.543414, 25.844214, "Santa Claus Vilalge", 'right'],
-  [66.53931822168728, 25.79691579980342, "Santa park", "right"],
-  [65.943536, 26.466548, "Ranua Zoo", 'right'],
-  [66.150589, 27.525714, "Frozen Waterfalls", 'right'],
-  [66.500620, 25.799089, "Ounasvaara", 'right'],
-  [66.5075041088579, 25.725889616530793, "Arktikum", 'right'],
-  [67.01978998808298, 27.251918643312813, "Pyhä-Luosto Nationalpark", 'right'],
-  [66.59607325494551, 25.668045128628787, 'Kotaieva Resort', 'right'],
-  [66.638192, 25.343613, "Arctic Snow Hotel 26 - 27", 'top', 'red'],
-  [66.6022, 25.6888, "Nova Galaxy Village 27 - 29", 'right', 'red'],
-  [67.80557826067407, 24.806581468590352, "Sokos Hotel 29 - 3", 'right', 'red'],
-  [67.7997308519648, 24.811793277609972, "Hotel Panorama Silvester Dinner", 'right', 'green'],
-  [67.84360415229514, 24.71157498171379, 'Icekarting', 'right'],
-  [67.86438999268012, 24.860548040897065, 'Elves Village', 'right'],
-  [67.80390672789511, 24.802059722156397, 'Day Spa Studio Feel it', 'left'],
-  [67.81079976035969, 24.806388151604626,'Tokka Safaris', 'right'],
-];
+    const points = [
+     
+      [66.53931822168728, 25.79691579980342, "Santa park VEP (25)", "right", 'santa'],
+      [66.57780571088094, 26.01746508113241, "Apukka Festive Dinner", "left", 'green'],
+      [65.943536, 26.466548, "Ranua Zoo (23)", 'right', 'polar'],
+      [66.150589, 27.525714, "Frozen Waterfalls", 'right'],
+      [66.500620, 25.799089, "Ounasvaara", 'right'],
+      [66.5075041088579, 25.725889616530793, "Arktikum", 'right'],
+      [67.01978998808298, 27.251918643312813, "Pyhä-Luosto Nationalpark", 'right'],
+      [66.59607325494551, 25.668045128628787, 'Kotaieva Resort', 'right'],
+      [67.7997308519648, 24.811793277609972, "Hotel Panorama Silvester Dinner", 'right', 'green'],
+      [67.84360415229514, 24.71157498171379, 'Icekarting', 'right'],
+      [67.86438999268012, 24.860548040897065, 'Elves Village', 'right'],
+      [67.80390672789511, 24.802059722156397, 'Day Spa Studio Feel it', 'left'],
+      [67.81079976035969, 24.806388151604626, 'Tokka Safaris', 'right'],
+      [60.1593, 24.9213, "Hotel Clarion (19 - 22)", 'right', 'red'],
+      [66.535741, 25.843993, "Arctic Circle Home (22 - 26)", 'left', 'red'],
+      [66.543414, 25.844214, "Santa Claus Vilalge (24)", 'right'],
+      [66.638192, 25.343613, "Arctic Snow Hotel (26 - 27)", 'top', 'red'],
+      [66.6022, 25.6888, "Nova Galaxy Village (27 - 29)", 'right', 'red'],
+      [67.80557826067407, 24.806581468590352, "Sokos Hotel (29 - 3)", 'right', 'red'],
+    ];
 
     const map = L.map('map');
 
-const MAPTILER_KEY = '18cOxjQJz4aOiKWq7eL6';
+    const MAPTILER_KEY = '18cOxjQJz4aOiKWq7eL6';
 
-L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`, {
-  maxZoom: 19,
-  attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
-}).addTo(map);
-    
+    L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`, {
+      maxZoom: 19,
+      attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
+    }).addTo(map);
+
     const bounds = [];
-const normalIcon = L.icon({
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  tooltipAnchor: [16, -28],
-  className: 'marker-blue'
-});
-
-const redIcon = L.icon({
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  tooltipAnchor: [16, -28],
-  className: 'marker-red'
-});
-const greenIcon = L.icon({
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  tooltipAnchor: [16, -28],
-  className: 'marker-green'
-});
-points.forEach(([lat, lng, label, dir = 'right', marker]) => {
-  bounds.push([lat, lng]);
-
-  const offset = dir === 'left' ? [-10, 0] : [10, 0];
-
-  icon= normalIcon;
-  if (marker !== null) {
-    if (marker === 'red') {
-      icon = redIcon
-    }
-    if (marker === 'green') {
-      icon = greenIcon
-    }
-  }
-
-  L.marker([lat, lng], {icon:icon})
-    .addTo(map)
-    .bindTooltip(label, {
-      permanent: true,
-      direction: dir,   // 'left', 'right', 'top', or 'bottom'
-      offset: offset
+    const normalIcon = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      tooltipAnchor: [16, -28],
+      className: 'marker-blue'
     });
-});
+
+    const redIcon = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      tooltipAnchor: [16, -28],
+      className: 'marker-red'
+    });
+    const greenIcon = L.icon({
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      tooltipAnchor: [16, -28],
+      className: 'marker-green'
+    });
+    const santaIcon = L.icon({
+      iconUrl: 'santa.svg',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      iconSize: [64, 64],
+      iconAnchor: [32, 32],
+      tooltipAnchor: [16, -28]
+    });
+
+    const polarIcon = L.icon({
+      iconUrl: 'polar.svg',
+      iconSize: [32, 32],
+      iconAnchor: [32, 32],
+      tooltipAnchor: [-16, -16]
+    });
+    points.forEach(([lat, lng, label, dir = 'right', marker]) => {
+      bounds.push([lat, lng]);
+
+      const offset = dir === 'left' ? [-10, 0] : [10, 0];
+
+      icon = normalIcon;
+      if (marker !== null) {
+        if (marker === 'red') {
+          icon = redIcon
+        }
+        if (marker === 'green') {
+          icon = greenIcon
+        }
+        if (marker === 'santa') {
+          icon = santaIcon
+        }
+        if (marker === 'polar') {
+          icon = polarIcon
+        }
+      }
+
+      L.marker([lat, lng], { icon: icon })
+        .addTo(map)
+        .bindTooltip(label, {
+          permanent: true,
+          direction: dir,   // 'left', 'right', 'top', or 'bottom'
+          offset: offset
+        });
+    });
 
     map.fitBounds(bounds, { padding: [50, 50] });
+
+    // --- Animated plane factory: call addPlane(startLatLng, endLatLng, options) ---
+    function addPlane(start, end, options = {}) {
+      const color = options.color || '#e53935';
+      const lineColor = options.lineColor || '#0077cc';
+      const steps = options.steps || 400;
+      const speed = options.speed || 0.75;
+      const lift = (typeof options.lift === 'number') ? options.lift : 4.0;
+      const showRoute = options.showRoute !== false;
+
+      function midPoint(a, b) {
+        return [(a[0] + b[0]) / 2 + lift, (a[1] + b[1]) / 2];
+      }
+      const control = midPoint(start, end);
+
+      function bezier(p0, p1, p2, t) {
+        const u = 1 - t;
+        return [u*u*p0[0] + 2*u*t*p1[0] + t*t*p2[0], u*u*p0[1] + 2*u*t*p1[1] + t*t*p2[1]];
+      }
+
+      const route = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        route.push(bezier(start, control, end, t));
+      }
+
+      const poly = showRoute ? L.polyline(route, { color: lineColor, weight: 3, opacity: 0.8 }).addTo(map) : null;
+
+      const planeIcon = L.divIcon({
+        className: 'plane-div-icon',
+        html: `<div class="plane-icon" style="transform: translate(-50%, -50%) rotate(0deg)"><img src="plane.svg" alt="plane"/></div>`,
+        iconSize: [48, 48],
+        iconAnchor: [24, 24]
+      });
+
+      const planeMarker = L.marker(start, { icon: planeIcon, interactive: false }).addTo(map);
+
+      function toRad(d) { return d * Math.PI / 180; }
+      function toDeg(d) { return d * 180 / Math.PI; }
+      function bearing(from, to) {
+        const lat1 = toRad(from[0]);
+        const lat2 = toRad(to[0]);
+        const dLon = toRad(to[1] - from[1]);
+        const y = Math.sin(dLon) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+        return (toDeg(Math.atan2(y, x)) + 360) % 360;
+      }
+
+      let idx = 0;
+
+      function animate() {
+        idx += speed;
+        if (idx >= route.length) idx -= route.length;
+
+        const i = Math.floor(idx);
+        const t = idx - i;
+        const from = route[i];
+        const nextIndex = (i + 1) % route.length;
+        const to = route[nextIndex];
+        const lat = from[0] + (to[0] - from[0]) * t;
+        const lng = from[1] + (to[1] - from[1]) * t;
+
+        planeMarker.setLatLng([lat, lng]);
+
+        const head = bearing(from, to);
+        const el = planeMarker.getElement();
+        if (el) {
+          const inner = el.querySelector('.plane-icon');
+          if (inner) inner.style.transform = `translate(-50%, -50%) rotate(${head}deg)`;
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+
+      return { marker: planeMarker, polyline: poly };
+    }
+
+    // expose globally so you can add multiple planes: window.addPlane(start, end, options)
+    window.addPlane = addPlane;
+
+    // preserve previous single plane behaviour
+    addPlane([47.46090490915169, 8.549734239821532], [60.31682505894657, 24.94913956205984], { color: '#e53935', lineColor: '#0077cc', steps: 400, speed: 0.75, lift: 4 });
+    addPlane([60.31682505894657, 24.94913956205984], [66.55938206822384, 25.82501983754373], { color: '#e53935', lineColor: '#0077cc', steps: 400, speed: 0.75, lift: 4 });
   </script>
 </body>
+
 </html>
